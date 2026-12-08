@@ -49,6 +49,11 @@ HERO = """
 <div class="hero">
   <div class="eyebrow">MLOps · Credit Risk</div>
   <h1>Centro de Comando MLOps &amp; <span>Data Drift</span></h1>
-  <p>Sistema avanzado de monitoreo en tiempo real para detección de degradación de modelos.</p>
+  <p>Monitoreo de deriva de datos y posibles señales de degradación del modelo.</p>
 </div>
 """
+
+HERO_EN = HERO.replace("Centro de Comando MLOps", "MLOps Command Center").replace(
+    "Monitoreo de deriva de datos y posibles señales de degradación del modelo.",
+    "Data drift monitoring and potential signs of model degradation.",
+)

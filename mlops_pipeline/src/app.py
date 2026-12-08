@@ -16,6 +16,7 @@ import streamlit as st  # noqa: E402
 
 import mlops_pipeline.src.ft_engineering as fte  # noqa: E402
 from mlops_pipeline.src.dashboard.app import run  # noqa: E402
+from mlops_pipeline.src.dashboard.i18n import t  # noqa: E402
 from mlops_pipeline.src.dashboard.data import build_monitoring_data, find_data_file  # noqa: E402
 
 # Expuestos para pruebas
@@ -29,12 +30,12 @@ def load_and_process_data():
     try:
         path = find_data_file()
         if path is None:
-            st.error("No se encontró el archivo de base de datos.")
+            st.error(t("No se encontró el archivo de base de datos.", "Database file not found."))
             return None, None, None, None
         data = build_monitoring_data(_cargar_datos(path), _fte.feature_engineering)
         return data.reference, data.current, data.y_reference, data.y_current
     except Exception as e:
-        st.error(f"Error cargando datos: {e}")
+        st.error(t(f"Error cargando datos: {e}", f"Error loading data: {e}"))
         return None, None, None, None
 
 

@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from mlops_pipeline.src.dashboard.i18n import t
 from mlops_pipeline.src.dashboard import charts, config
 from mlops_pipeline.src.dashboard.charts import stacked
 
@@ -26,8 +27,8 @@ def _categorical_tile(data, var):
 
 def render_gallery(data):
     st.markdown("---")
-    st.header("4. Galería de Variables (Vista Rápida)")
-    st.markdown("Visualización compacta de todas las variables monitoreadas.")
+    st.header(t("4. Galería de Variables (Vista Rápida)", "4. Feature Gallery (Quick View)"))
+    st.markdown(t("Visualización compacta de todas las variables monitoreadas.", "Compact visualization of all monitored features."))
     variables = data.reference.columns.tolist()[:config.GALLERY_LIMIT]
     numeric = set(data.reference.select_dtypes(include=[np.number]).columns)
     for start in range(0, len(variables), config.GALLERY_COLUMNS):

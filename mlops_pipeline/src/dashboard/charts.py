@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 
 from mlops_pipeline.src.dashboard import config as c
+from mlops_pipeline.src.dashboard.i18n import t, dataset_label
 
 _LAYOUT = dict(
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -18,6 +19,24 @@ def _style(fig, **layout):
     fig.update_layout(**{**_LAYOUT, **layout})
     fig.update_xaxes(**_AXES)
     fig.update_yaxes(**_AXES)
+    # Localize display labels only. The source frames and color mapping stay untouched.
+    for trace in fig.data:
+        if trace.name:
+            trace.name = dataset_label(trace.name)
+        if trace.hovertemplate:
+            template = trace.hovertemplate
+            for es, en in (("Referencia", "Reference"), ("Actual", "Current"),
+                           ("Proporción", "Proportion"), ("Valor", "Value"), ("Clase", "Class")):
+                template = template.replace(es, t(es, en))
+            trace.hovertemplate = template
+    for axis in ("xaxis", "yaxis"):
+        title = fig.layout[axis].title
+        if title and title.text:
+            title.text = {"Valor": t("Valor", "Value"), "Clase": t("Clase", "Class"),
+                          "Proporción": t("Proporción", "Proportion")}.get(title.text, title.text)
+    if fig.layout.xaxis.title.text == "Dataset":
+        # Categorical axis tick labels match localized legend labels.
+        fig.update_xaxes(tickvals=["Referencia", "Actual"], ticktext=[dataset_label("Referencia"), dataset_label("Actual")])
     return fig
 
 
@@ -75,7 +94,7 @@ def mini_categories(df):
 
 def importance(corrs: pd.Series):
     fig = px.bar(x=corrs.index, y=corrs.values, color=corrs.values, color_continuous_scale=c.SEQUENTIAL,
-                 title="Ranking de Influencia Global", template="plotly_dark")
+                 title=t("Ranking de Influencia Global", "Global Feature Influence Ranking"), template="plotly_dark")
     return _style(fig, coloraxis_showscale=False)
 
 
