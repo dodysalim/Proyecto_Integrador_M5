@@ -22,8 +22,8 @@
 | --- | --- |
 | **🎯 Problem** | Evaluate an on-time payment model and detect data drift. |
 | **🛠️ Solution** | MLOps pipeline: preprocessing, training, prediction API and drift monitoring (KS, PSI, Chi²). |
-| **📈 Deliverables** | Local FastAPI service, modular monitoring dashboard and a 5-page Power BI report. |
-| **🧪 Quality** | 26 automated tests; drift logic implemented as pure, testable functions. |
+| **📈 Deliverables** | Local FastAPI service, bilingual Spanish/English monitoring dashboard and a 5-page Power BI report. |
+| **🧪 Quality** | 30 automated tests; drift logic implemented as pure, testable functions. |
 
 ## 🏗️ Architecture
 

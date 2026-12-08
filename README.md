@@ -29,7 +29,7 @@
 | **🎯 Problema** | Evaluar un modelo de pago a tiempo y detectar cambios en los datos (data drift). |
 | **🛠️ Solución** | Pipeline MLOps: preprocesamiento, entrenamiento, API de predicción y monitoreo con KS, PSI y chi-cuadrado. |
 | **📈 Entregables** | API local con FastAPI, dashboard de monitoreo y Power BI de 5 páginas. |
-| **🧪 Calidad** | 26 pruebas automatizadas (lógica, API y dashboard); dashboard modular con principios SOLID. |
+| **🧪 Calidad** | 30 pruebas automatizadas (lógica, API y dashboard); dashboard modular con principios SOLID. |
 | **👤 Autor** | Dody Dueñas Remache. |
 
 ## ❓ La pregunta de negocio
@@ -39,12 +39,12 @@
 ## ✨ Qué incluye
 
 - Preprocesamiento y entrenamiento de clasificadores.
-- API local de predicción y dashboard de monitoreo de distribuciones.
+- API local de predicción y dashboard de monitoreo de distribuciones, con selector **Español / English** en la barra lateral.
 - KS, PSI, chi-cuadrado y divergencias; Power BI de cinco páginas.
 
 ## 🚀 Cómo ejecutarlo
 
-Usa Python 3.11 o 3.12 en un entorno independiente. Desde la raíz:
+Usa Python 3.12 en un entorno independiente (versión utilizada en CI). Desde la raíz:
 
 ```bash
 python -m venv .venv
@@ -94,7 +94,7 @@ flowchart LR
 
 ## ✅ Calidad y alcance
 
-26 pruebas aprobadas, incluidas 12 de la lógica del dashboard. Dashboard de monitoreo abrió sin excepciones con la base disponible.
+30 pruebas aprobadas, incluidas 4 pruebas nuevas de localización. Dashboard de monitoreo abrió sin excepciones con la base disponible.
 
 El conjunto Actual de Power BI es el holdout, no datos de producción. Las métricas de drift precalculadas no se recalculan al filtrar clientes. El modelo requiere validación adicional para un uso operativo.
 
