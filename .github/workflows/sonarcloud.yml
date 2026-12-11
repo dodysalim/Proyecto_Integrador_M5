@@ -1,42 +1,41 @@
 name: SonarCloud Analysis
 
+# Análisis estático opcional. Se ejecuta a mano desde la pestaña Actions
+# ("Run workflow") para que un token de SonarCloud vencido no marque en rojo
+# cada commit. Las pruebas del proyecto corren en ci.yml en cada push.
+# Para usarlo: genera un token en sonarcloud.io (My Account > Security) y
+# guárdalo como secreto SONAR_TOKEN en Settings > Secrets and variables > Actions.
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   sonarcloud:
     name: SonarCloud
     runs-on: ubuntu-latest
-    env:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      
+          fetch-depth: 0  # Historial completo para un análisis más preciso
+
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          
-      - name: Run Tests & Coverage
+
+      - name: Run tests with coverage
         run: |
-          # Añadir la ruta raíz al PYTHONPATH para que encuentre 'mlops_pipeline'
           export PYTHONPATH=$(pwd)
           pytest tests/ --cov=mlops_pipeline.src --cov-report=xml
-          
+
       - name: SonarCloud Scan
-        if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarcloud-github-action@master
+        uses: SonarSource/sonarqube-scan-action@v5
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
